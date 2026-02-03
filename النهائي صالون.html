@@ -1,0 +1,256 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>صالون أبو الشيخ | VIP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+:root {
+  --neon-blue: #00d2ff;
+  --neon-gold: #ffcc00;
+  --neon-green: #00ff99;
+  --neon-red: #ff3366;
+  --dark-bg: #05050a;
+}
+
+body {
+  margin: 0; font-family: 'Cairo', sans-serif;
+  background: var(--dark-bg); color: #fff; overflow-x: hidden;
+}
+
+/* خلفية المقصات */
+.bg-scissors { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+.scissor { position: absolute; color: rgba(255, 204, 0, 0.15); text-shadow: 0 0 10px var(--neon-gold); animation: float 8s linear infinite; }
+@keyframes float { 0% { transform: translateY(110vh) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+
+.topbar {
+  position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
+  width: 85%; max-width: 450px; padding: 12px;
+  background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(15px);
+  border: 1px solid var(--neon-blue); border-radius: 50px;
+  box-shadow: 0 0 20px var(--neon-blue); text-align: center;
+  font-weight: 900; color: var(--neon-blue); cursor: pointer; z-index: 1000;
+  transition: 0.3s;
+}
+
+.container { max-width: 500px; margin: 120px auto 40px; padding: 20px; text-align: center; }
+
+.glow-title { font-size: 32px; font-weight: 900; margin-bottom: 25px; animation: rainbowGlow 4s infinite alternate; }
+@keyframes rainbowGlow {
+  0% { color: var(--neon-blue); text-shadow: 0 0 20px var(--neon-blue); }
+  50% { color: var(--neon-gold); text-shadow: 0 0 20px var(--neon-gold); }
+  100% { color: var(--neon-green); text-shadow: 0 0 20px var(--neon-green); }
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(0, 210, 255, 0.3);
+  border-radius: 25px; padding: 25px; margin: 20px 0;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.7); backdrop-filter: blur(5px);
+}
+
+input, select {
+  width: 100%; padding: 15px; margin: 10px 0;
+  background: rgba(0,0,0,0.5); border: 1px solid #333;
+  border-radius: 15px; color: #fff; text-align: center;
+  font-family: 'Cairo'; font-size: 16px; transition: 0.3s;
+}
+input:focus { border-color: var(--neon-blue); box-shadow: 0 0 10px var(--neon-blue); outline: none; }
+
+button {
+  width: 100%; padding: 16px; background: linear-gradient(45deg, #0055ff, var(--neon-blue));
+  border: none; border-radius: 15px; color: #fff; font-weight: 900;
+  cursor: pointer; font-size: 18px; margin-top: 10px; transition: 0.3s;
+}
+button:hover { transform: scale(1.02); box-shadow: 0 0 20px var(--neon-blue); }
+
+/* لوحة الإدارة الفخمة */
+.admin-panel {
+    display: none; background: #080810; border: 2px solid var(--neon-gold);
+    border-radius: 30px; padding: 25px; margin-top: 30px; box-shadow: 0 0 40px rgba(255, 204, 0, 0.2);
+}
+
+.customer-card {
+    background: rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 18px;
+    margin-bottom: 20px; text-align: right; border-right: 6px solid var(--neon-gold);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3); transition: 0.3s;
+}
+.customer-card:hover { border-right-color: var(--neon-green); background: rgba(255, 255, 255, 0.08); }
+.customer-card h4 { margin: 0; color: var(--neon-gold); font-size: 20px; }
+.customer-card p { margin: 5px 0; font-size: 14px; color: #ccc; }
+.time-tag { background: var(--neon-blue); color: #000; padding: 2px 8px; border-radius: 5px; font-weight: bold; font-size: 12px; }
+
+.whatsapp-btn {
+    background: linear-gradient(45deg, #25D366, #128C7E); color: white;
+    padding: 10px 15px; border-radius: 12px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-weight: bold;
+}
+
+.dev-box {
+  margin-top: 60px; border: 2px solid var(--neon-blue);
+  background: rgba(0, 210, 255, 0.05); border-radius: 30px; padding: 40px 20px 20px;
+  position: relative; box-shadow: 0 0 20px var(--neon-blue);
+}
+.dev-img-container {
+  width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--neon-blue);
+  position: absolute; top: -50px; left: 50%; transform: translateX(-50%);
+  overflow: hidden; background: #000; box-shadow: 0 0 20px var(--neon-blue);
+}
+.dev-img-container img { width: 100%; height: 100%; object-fit: cover; }
+</style>
+</head>
+<body>
+
+<div class="bg-scissors" id="scissorLayer"></div>
+
+<div class="topbar" onclick="accessAdmin()">⭐️ لوحة الإدارة الاحترافية ⭐️</div>
+
+<div class="container">
+  <div class="glow-title">صالون أبو الشيخ</div>
+
+  <div id="bookingSection" class="card">
+    <h2 style="color: var(--neon-blue); margin-top:0;">احجز دورك الآن</h2>
+    <input id="userName" type="text" placeholder="الاسم بالكامل">
+    <input id="userPhone" type="tel" placeholder="رقم الموبايل">
+    <select id="userService">
+        <option value="حلاقة شعر">حلاقة شعر (15 د)</option>
+        <option value="حلاقة شعر ولحية">شعر ولحية (25 د)</option>
+        <option value="خدمة كاملة">VIP خدمة كاملة (40 د)</option>
+    </select>
+    <button onclick="booking()">تأكيد الحجز ✂️</button>
+  </div>
+
+  <div id="statusSection" class="card" style="display:none; border-color: var(--neon-green);">
+    <h3 style="color: var(--neon-green);">تم تأكيد الحجز بنجاح! ✅</h3>
+    <p>السيد: <span id="displayMyName" style="color:var(--neon-gold)"></span></p>
+    <div style="font-size: 20px;">رقم دورك الفخم هو: <br><b id="myTurnNum" style="color: var(--neon-gold); font-size: 50px; text-shadow: 0 0 20px var(--neon-gold);">0</b></div>
+    <p>الوقت التقريبي للانتظار: <br> <span id="timeLeft" style="font-size: 28px; color: var(--neon-blue); font-weight: 900;">--</span> دقيقة</p>
+  </div>
+
+  <div class="card" style="border-color: var(--neon-red);">
+    <small style="color: #aaa;">الدور الذي يتم خدمته الآن</small><br>
+    <div id="currentNum" style="font-size: 60px; color: var(--neon-red); text-shadow: 0 0 20px var(--neon-red); font-weight: 900;">1</div>
+  </div>
+
+  <div id="adminPanel" class="admin-panel">
+      <h3 style="text-align:center; color:var(--neon-gold); margin-bottom: 20px;">👑 قائمة كبار الزبائن</h3>
+      <div id="customerList"></div>
+      <button onclick="nextTurn()" style="background:linear-gradient(45deg, #ff3333, #990000)">إنهاء الدور الحالي 🏁</button>
+      <button onclick="closeAdmin()" style="margin-top:10px; background:#222">إغلاق ❌</button>
+  </div>
+
+  <div class="dev-box">
+    <div class="dev-img-container">
+      <img src="srcme.jpg" onerror="this.src='https://via.placeholder.com/100'">
+    </div>
+    <div style="color: var(--neon-gold); font-size: 20px; font-weight: 900; margin-top:10px;">Mohammed Hagag</div>
+    <div style="font-size: 12px; color: #aaa;">Developed for Abu Al-Sheikh Salon</div>
+    <div style="margin-top: 15px; display: flex; justify-content: center; gap: 20px;">
+      <a href="https://wa.me/201029812013" target="_blank" style="color:#25D366; font-size: 25px;"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.facebook.com/share/17DxZKQPqu/" target="_blank" style="color:#1877F2; font-size: 25px;"><i class="fab fa-facebook"></i></a>
+    </div>
+  </div>
+</div>
+
+<script>
+// تشفير كلمة السر: moody2007 -> bW9vZHkyMDA3
+const KEY = "bW9vZHkyMDA3"; 
+
+// إعداد الخلفية
+for(let i=0; i<15; i++){
+    let sc = document.createElement('i');
+    sc.className = 'fas fa-scissors scissor';
+    sc.style.left = Math.random() * 100 + 'vw';
+    sc.style.animationDelay = Math.random() * 8 + 's';
+    document.getElementById('scissorLayer').appendChild(sc);
+}
+
+let queue = JSON.parse(localStorage.getItem("queue")) || [];
+let currentTurn = parseInt(localStorage.getItem("currentTurn")) || 1;
+let myInfo = JSON.parse(localStorage.getItem("myInfo")) || null;
+
+updateDisplay();
+
+function booking() {
+    let name = document.getElementById("userName").value.trim();
+    let phone = document.getElementById("userPhone").value.trim();
+    let service = document.getElementById("userService").value;
+    
+    if(!name || !phone) return alert("يا غالي كمل بياناتك الأول ✋");
+
+    // منع التكرار
+    let exists = queue.find(c => c.phone === phone || c.name === name);
+    if(exists) return alert("أنت حاجز دور بالفعل يا أستاذ " + exists.name);
+
+    if(!phone.startsWith("20")) phone = "20" + phone;
+
+    let timeNow = new Date().toLocaleTimeString('ar-EG', {hour: '2-digit', minute:'2-digit'});
+    let turn = queue.length > 0 ? queue[queue.length-1].turn + 1 : (currentTurn > 1 ? currentTurn + queue.length : currentTurn);
+    
+    let newUser = {name, phone, service, turn, time: timeNow};
+    queue.push(newUser);
+    myInfo = newUser;
+    
+    localStorage.setItem("queue", JSON.stringify(queue));
+    localStorage.setItem("myInfo", JSON.stringify(myInfo));
+    updateDisplay();
+}
+
+function updateDisplay() {
+    document.getElementById("currentNum").innerText = currentTurn;
+    if(myInfo) {
+        document.getElementById("bookingSection").style.display = "none";
+        document.getElementById("statusSection").style.display = "block";
+        document.getElementById("displayMyName").innerText = myInfo.name;
+        document.getElementById("myTurnNum").innerText = myInfo.turn;
+        
+        let peopleAhead = myInfo.turn - currentTurn;
+        document.getElementById("timeLeft").innerText = (peopleAhead < 0) ? "اتفضل دورك جه!" : (peopleAhead * 15);
+    }
+    renderAdminList();
+}
+
+function accessAdmin() {
+    let p = prompt("أدخل رمز العبور الملكي:");
+    if(btoa(p) === KEY) {
+        document.getElementById("adminPanel").style.display = "block";
+    } else { alert("عفواً، لا تملك صلاحية الدخول ❌"); }
+}
+
+function renderAdminList() {
+    const listDiv = document.getElementById("customerList");
+    listDiv.innerHTML = "";
+    queue.sort((a,b) => a.turn - b.turn).forEach((cust) => {
+        let msg = `✨ *صالون أبو الشيخ* ✨\n\nيا أستاذ *${cust.name}* حبيبنا 🌹\nبنفكرك إن دورك قرب جداً (رقم ${cust.turn})\n\n⏰ حجزت الساعة: ${cust.time}\n💈 الخدمة: ${cust.service}\n\nيرجى التواجد الآن لتجنب ضياع الدور. نورنا! 🔥`;
+        let encodedMsg = encodeURIComponent(msg);
+        
+        listDiv.innerHTML += `
+            <div class="customer-card">
+                <span class="time-tag">${cust.time}</span>
+                <h4>#${cust.turn} - ${cust.name}</h4>
+                <p>📱 ${cust.phone}</p>
+                <p>✂️ الخدمة: ${cust.service}</p>
+                <a href="https://wa.me/${cust.phone}?text=${encodedMsg}" target="_blank" class="whatsapp-btn">
+                   <i class="fab fa-whatsapp"></i> إرسال دعوة فخمة
+                </a>
+            </div>
+        `;
+    });
+}
+
+function nextTurn() {
+    if(confirm("هل أنت متأكد من إنهاء دور الزبون الحالي؟")) {
+        currentTurn++;
+        if(queue.length > 0 && queue[0].turn < currentTurn) queue.shift();
+        localStorage.setItem("currentTurn", currentTurn);
+        localStorage.setItem("queue", JSON.stringify(queue));
+        updateDisplay();
+    }
+}
+
+function closeAdmin() { document.getElementById("adminPanel").style.display = "none"; }
+</script>
+</body>
+</html>
